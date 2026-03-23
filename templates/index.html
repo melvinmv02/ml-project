@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Predictor — 6 Models Dashboard</title>
+  <meta name="description" content="Interactive machine learning prediction dashboard featuring 6 models: Linear Regression, Logistic Regression, KNN, SVM, Multiple Regression, and Polynomial Regression." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════  HERO  ═══════════════════════ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="badge">Powered by Scikit-Learn</div>
+    <h1 class="hero-title">ML Prediction <span class="gradient-text">Dashboard</span></h1>
+    <p class="hero-sub">Six machine learning models running live. Enter real values and get instant AI predictions.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Models</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">Algorithms</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">Live</span><span class="stat-label">Predictions</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════  GRID  ═══════════════════════ -->
+<main class="container main-grid" id="models-grid">
+
+  <!-- ── 1. SLR ── -->
+  <article class="card" id="card-slr" data-model="slr">
+    <div class="card-accent" style="--accent:#6366f1"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="20" x2="21" y2="4"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="14" cy="9" r="1.5" fill="currentColor"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">SLR</span>
+        <h2 class="card-title">Insurance Premium Predictor</h2>
+        <p class="card-algo">Simple Linear Regression</p>
+      </div>
+    </div>
+    <p class="card-desc">Predict annual insurance premium from your age using linear regression trained on real-world premium data.</p>
+    <form class="pred-form" onsubmit="predict(event,'slr')">
+      <div class="field">
+        <label for="slr-age">Age (years)</label>
+        <input id="slr-age" name="age" type="number" min="1" max="100" placeholder="e.g. 35" required />
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Predict Premium</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-slr"></div>
+  </article>
+
+  <!-- ── 2. LLR ── -->
+  <article class="card" id="card-llr" data-model="llr">
+    <div class="card-accent" style="--accent:#ec4899"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">LLR</span>
+        <h2 class="card-title">Diabetes Risk Predictor</h2>
+        <p class="card-algo">Logistic Regression</p>
+      </div>
+    </div>
+    <p class="card-desc">Predict diabetes risk from 8 medical indicators using logistic regression trained on the Pima Indian Diabetes dataset.</p>
+    <form class="pred-form" onsubmit="predict(event,'llr')">
+      <div class="fields-grid">
+        <div class="field"><label>Pregnancies</label><input name="Pregnancies" type="number" min="0" max="20" placeholder="0" /></div>
+        <div class="field"><label>Glucose</label><input name="Glucose" type="number" min="0" max="300" placeholder="120" /></div>
+        <div class="field"><label>Blood Pressure</label><input name="BloodPressure" type="number" min="0" max="200" placeholder="70" /></div>
+        <div class="field"><label>Skin Thickness</label><input name="SkinThickness" type="number" min="0" max="100" placeholder="20" /></div>
+        <div class="field"><label>Insulin</label><input name="Insulin" type="number" min="0" placeholder="80" /></div>
+        <div class="field"><label>BMI</label><input name="BMI" type="number" step="0.1" placeholder="25.0" /></div>
+        <div class="field"><label>DPF</label><input name="DiabetesPedigreeFunction" type="number" step="0.001" placeholder="0.5" /></div>
+        <div class="field"><label>Age</label><input name="Age" type="number" min="1" placeholder="30" /></div>
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Analyze Risk</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-llr"></div>
+  </article>
+
+  <!-- ── 3. KNN ── -->
+  <article class="card" id="card-knn" data-model="knn">
+    <div class="card-accent" style="--accent:#10b981"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#10b981,#059669)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">KNN</span>
+        <h2 class="card-title">Heart Disease Predictor</h2>
+        <p class="card-algo">K-Nearest Neighbors (k=5)</p>
+      </div>
+    </div>
+    <p class="card-desc">Detect heart disease risk from clinical measurements using the K-Nearest Neighbors algorithm.</p>
+    <form class="pred-form" onsubmit="predict(event,'knn')">
+      <div class="fields-grid" id="knn-fields">
+        <!-- Populated dynamically from API -->
+        <div class="field"><label>Age</label><input name="age" type="number" placeholder="55" /></div>
+        <div class="field"><label>Sex (1=M, 0=F)</label><input name="sex" type="number" min="0" max="1" placeholder="1" /></div>
+        <div class="field"><label>Chest Pain Type</label><input name="cp" type="number" min="0" max="3" placeholder="0" /></div>
+        <div class="field"><label>Resting BP</label><input name="trtbps" type="number" placeholder="120" /></div>
+        <div class="field"><label>Cholesterol</label><input name="chol" type="number" placeholder="200" /></div>
+        <div class="field"><label>Fasting Sugar &gt;120</label><input name="fbs" type="number" min="0" max="1" placeholder="0" /></div>
+        <div class="field"><label>Rest ECG</label><input name="restecg" type="number" min="0" max="2" placeholder="0" /></div>
+        <div class="field"><label>Max Heart Rate</label><input name="thalachh" type="number" placeholder="150" /></div>
+        <div class="field"><label>Exercise Angina</label><input name="exng" type="number" min="0" max="1" placeholder="0" /></div>
+        <div class="field"><label>Oldpeak (ST)</label><input name="oldpeak" type="number" step="0.1" placeholder="1.0" /></div>
+        <div class="field"><label>Slope of ST</label><input name="slp" type="number" min="0" max="2" placeholder="1" /></div>
+        <div class="field"><label>Vessels (0-3)</label><input name="caa" type="number" min="0" max="3" placeholder="0" /></div>
+        <div class="field"><label>Thalassemia</label><input name="thall" type="number" min="0" max="3" placeholder="2" /></div>
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Check Heart Risk</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-knn"></div>
+  </article>
+
+  <!-- ── 4. SVM ── -->
+  <article class="card" id="card-svm" data-model="svm">
+    <div class="card-accent" style="--accent:#f59e0b"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">SVM</span>
+        <h2 class="card-title">Cancer Cell Classifier</h2>
+        <p class="card-algo">Support Vector Machine (RBF)</p>
+      </div>
+    </div>
+    <p class="card-desc">Classify tumors as Malignant or Benign using SVM trained on the Wisconsin Breast Cancer dataset.</p>
+    <form class="pred-form" onsubmit="predict(event,'svm')">
+      <div class="fields-grid">
+        <div class="field"><label>Radius Mean</label><input name="radius_mean" type="number" step="0.01" placeholder="14.0" /></div>
+        <div class="field"><label>Texture Mean</label><input name="texture_mean" type="number" step="0.01" placeholder="19.0" /></div>
+        <div class="field"><label>Perimeter Mean</label><input name="perimeter_mean" type="number" step="0.01" placeholder="92.0" /></div>
+        <div class="field"><label>Area Mean</label><input name="area_mean" type="number" step="0.1" placeholder="600.0" /></div>
+        <div class="field"><label>Smoothness Mean</label><input name="smoothness_mean" type="number" step="0.0001" placeholder="0.096" /></div>
+        <div class="field"><label>Compactness Mean</label><input name="compactness_mean" type="number" step="0.0001" placeholder="0.1" /></div>
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Classify Tumor</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-svm"></div>
+  </article>
+
+  <!-- ── 5. MLR ── -->
+  <article class="card" id="card-mlr" data-model="mlr">
+    <div class="card-accent" style="--accent:#3b82f6"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="18" rx="1"/><rect x="9" y="8" width="6" height="13" rx="1"/><rect x="16" y="5" width="6" height="16" rx="1"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">MLR</span>
+        <h2 class="card-title">Insurance Charges Estimator</h2>
+        <p class="card-algo">Multiple Linear Regression</p>
+      </div>
+    </div>
+    <p class="card-desc">Estimate health insurance charges based on demographic and lifestyle factors using multiple linear regression.</p>
+    <form class="pred-form" onsubmit="predict(event,'mlr')">
+      <div class="fields-grid">
+        <div class="field"><label>Age</label><input name="age" type="number" placeholder="30" /></div>
+        <div class="field"><label>BMI</label><input name="bmi" type="number" step="0.1" placeholder="25.0" /></div>
+        <div class="field"><label>Children</label><input name="children" type="number" min="0" max="10" placeholder="0" /></div>
+        <div class="field">
+          <label>Sex</label>
+          <select name="sex"><option value="male">Male</option><option value="female">Female</option></select>
+        </div>
+        <div class="field">
+          <label>Smoker</label>
+          <select name="smoker"><option value="no">No</option><option value="yes">Yes</option></select>
+        </div>
+        <div class="field">
+          <label>Region</label>
+          <select name="region">
+            <option value="northeast">Northeast</option>
+            <option value="northwest">Northwest</option>
+            <option value="southeast">Southeast</option>
+            <option value="southwest">Southwest</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Estimate Charges</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-mlr"></div>
+  </article>
+
+  <!-- ── 6. PLR ── -->
+  <article class="card" id="card-plr" data-model="plr">
+    <div class="card-accent" style="--accent:#06b6d4"></div>
+    <div class="card-header">
+      <div class="model-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20 Q8 4 12 12 Q16 20 21 4"/></svg>
+      </div>
+      <div>
+        <span class="model-tag">PLR</span>
+        <h2 class="card-title">Ice Cream Revenue Predictor</h2>
+        <p class="card-algo">Polynomial Regression (Degree 2)</p>
+      </div>
+    </div>
+    <p class="card-desc">Predict ice cream daily revenue based on outdoor temperature using polynomial regression with degree 2.</p>
+    <form class="pred-form" onsubmit="predict(event,'plr')">
+      <div class="field">
+        <label for="plr-temp">Temperature (°C or °F)</label>
+        <input id="plr-temp" name="temperature" type="number" step="0.1" placeholder="e.g. 32" required />
+      </div>
+      <button type="submit" class="btn-predict">
+        <span class="btn-text">Predict Revenue</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+    <div class="result-box" id="result-plr"></div>
+  </article>
+
+</main>
+
+<!-- ═══════════════════════  FOOTER  ═══════════════════════ -->
+<footer class="footer">
+  <p>Built with Flask + Scikit-Learn · <span class="footer-accent">ML Prediction Dashboard</span></p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
