@@ -140,13 +140,13 @@ cd D:\
 Clone the repository:
 
 ```bash
-git clone https://github.com/melvinmv02/ml-project.git
+git clone https://github.com/melvinmv02/ML-Prediction-Suite.git
 ```
 
 Move into the project folder:
 
 ```bash
-cd ml-project
+cd ML-Prediction-Suite
 ```
 
 Open the project in VS Code:
@@ -204,7 +204,7 @@ After successful activation, the terminal should show:
 For example:
 
 ```text
-(venv) D:\ml-project>
+(venv) D:\ML-Prediction-Suite>
 ```
 
 ---
@@ -422,10 +422,10 @@ For someone who wants to run this project on their computer:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/melvinmv02/ml-project.git
+git clone https://github.com/melvinmv02/ML-Prediction-Suite.git
 
 # 2. Enter the project
-cd ml-project
+cd ML-Prediction-Suite
 
 # 3. Create virtual environment
 python -m venv venv
